@@ -1,0 +1,10 @@
+{
+  "challenge_module": "ConjugatesOfAbelianChallenge",
+  "solution_module": "ConjugatesOfAbelian",
+  "theorem_names": [
+    "Kourovka.«18.55».eq_top_of_satisfiesZelmanovLaw",
+    "Kourovka.«18.55».not_kourovka_18_55_ii",
+    "Kourovka.«18.55».cutolo_smith_wiegold_question_2"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

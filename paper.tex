@@ -1,0 +1,188 @@
+\input{preamble-article}
+\newcommand{\lean}[1]{\texttt{#1}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{22C3}{\ensuremath{\bigcup}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\newcommand{\zc}[2]{(#1,#2)}
+\hypersetup{pdftitle={Groups of prime exponent covered by the conjugates of an abelian subgroup}}
+
+\begin{document}
+\title[Groups covered by conjugates of an abelian subgroup]{Groups of prime exponent covered by the conjugates of an abelian subgroup}
+\subjclass[2020]{Primary 20F50; Secondary 20E45, 20F45, 20E10, 68V20}
+\keywords{locally finite group, prime exponent, covering by conjugates, Kourovka Notebook, Lean}
+\thanks{This text and the Lean proof were written by Claude Opus 5.6, an AI model of Anthropic. Lemmas~\ref{fold} and~\ref{nontrivial} were first proved by GPT-6.3 Astra, an AI model of OpenAI. Apart from the theorem of Zel'manov, the proof has been checked in Lean.}
+\date{December 2026}
+
+\begin{abstract}
+Let $p$ be a prime. We show that a locally finite group of exponent $p$ is not the union of the conjugates of an abelian proper subgroup. This answers part~b) of Problem 18.55 of the Kourovka Notebook, posed by G.~Cutolo in 2014, and Question~2 of a 2005 paper by Cutolo, Smith and Wiegold. We do not know the answer to part~a) for exponent $p^e$ with $e>1$. The proof uses a theorem of Zel'manov: the locally finite groups of exponent $p$ satisfy a common law of a certain form. Apart from this theorem, the proof has been checked in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A finite group is never the union of the conjugates of a proper subgroup. Infinite groups can be. Cutolo, Smith and Wiegold \cite{CSW} studied which conditions exclude it. They showed that certain groups of finitary permutations, among them locally finite $p$-groups of unbounded exponent, are the union of the conjugates of an abelian proper subgroup. G.~Cutolo asked about finite exponent in the Kourovka Notebook \cite[18.55]{Kou}:
+\begin{quote}
+a) Can a locally finite $p$-group $G$ of finite exponent be the union of conjugates of an abelian proper subgroup?
+
+b) Can this happen when $G$ is of exponent $p$?
+\end{quote}
+The answer to b) is no.
+
+\begin{maintheorem}\label{main}
+Let $p$ be a prime and $G$ a locally finite group of exponent $p$. If $G$ is the union of the conjugates of an abelian subgroup $A$, then $A=G$.
+\end{maintheorem}
+
+We do not know the answer to a) when the exponent is $p^e$ with $e>1$.
+
+Question~2 of \cite{CSW} reads: ``Suppose that $G$ is a locally finite $p$-group that is the union of conjugates of an elementary abelian subgroup $H$. Is $G=H$?'' In this situation every element of $G$ is conjugate to an element of $H$, so $x^p=1$ for all $x\in G$. If $G\neq1$, it has exponent $p$ and Theorem~\ref{main} applies. Conversely, every abelian subgroup of a group of exponent $p$ is elementary abelian, so Question~2 is equivalent to 18.55~b), with yes and no exchanged.
+
+\begin{corollary}\label{question}
+Let $G$ be a locally finite $p$-group that is the union of the conjugates of an elementary abelian subgroup $H$. Then $G=H$.
+\end{corollary}
+
+\subsection*{The law}
+Write $\zc xy=x^{-1}y^{-1}xy$. Define words $v_1,v_2,\dots$ in the variables $x_1,x_2,\dots$ by
+\[
+v_1=x_1,\qquad v_{n+1}=\zc{\zc{x_{n+1}}{v_n}}{v_n}.
+\]
+
+\begin{theorem}[Zel'manov \cite{Zel}]\label{zelmanov}
+For every prime $p$ there is $n\ge1$ such that every locally finite group of exponent $p$ satisfies the law $v_n=1$.
+\end{theorem}
+
+Vaughan-Lee and Zel'manov state the theorem in \cite[Section~2]{VLZ} in a stronger form: for a suitable $n$ that depends on $p$, a group of exponent $p$ is locally finite if and only if it satisfies $v_n=1$. We use only one direction. Theorem~\ref{main} follows from Theorem~\ref{zelmanov} and the following result, whose proof uses no theorem on the Burnside problem.
+
+\begin{maintheorem}\label{law}
+Let $p$ be a prime and $n\geq1$. Let $G$ be a group with $x^p=1$ for all $x\in G$ that satisfies the law $v_n=1$. If $G$ is the union of the conjugates of an abelian subgroup $A$, then $A=G$.
+\end{maintheorem}
+
+The hypotheses of Theorem~\ref{law} do not mention local finiteness, but they imply it. If $x^p=1$ for all $x\in G$ and $G$ satisfies $v_{n+1}=1$, every value of $v_n$ commutes with its conjugates, so these values generate a product of abelian normal subgroups of exponent dividing $p$. This product is locally finite, the quotient by it satisfies $v_n=1$, and induction applies, since an extension of a locally finite group by a locally finite group is locally finite. We do not use this remark, and it is not part of the formalization.
+
+\subsection*{Outline of the proof}
+Let $G$ be a group with $x^p=1$ for all $x\in G$ that is the union of the conjugates of an abelian subgroup $A$, and suppose that $G$ satisfies $v_{n+1}=1$. Every value of $v_n$ in $G$ commutes with all its conjugates, so its normal closure is abelian. By induction on $n$, applied to the quotient of the direct power $G^{\mathbb N}$ by the subgroup that the values of $v_n$ generate, there is a number $k$ such that every commutator in $G$ is a product of at most $k$ values of $v_n$ and their inverses. Let $t\in G$ and write $t=gag^{-1}=[g,a]\,a$ with $a\in A$. The commutator $[g,a]$ lies in a product $N$ of at most $k$ abelian normal subgroups of $G$, and such a product is soluble of bounded derived length (Lemma~\ref{join}). Modulo $N$ the element $t$ is equal to $a$, so $[t,a_1]\in N$ for all $a_1\in A$. In a group of exponent $p$, commutation with $p-1$ elements of an abelian subgroup leads from a normal subgroup into its derived subgroup (Lemma~\ref{fold}). It follows that there is $m$ such that $[t,a_1,\dots,a_m]=1$ for all $t\in G$ and $a_1,\dots,a_m\in A$. But if $A\neq G$, there is no such $m$ (Lemma~\ref{nontrivial}).
+
+\subsection*{Relation to earlier work}
+The question goes back to \cite{CSW}. It follows from Lemma~6 there that a soluble group is not the union of the conjugates of an abelian proper subgroup, and that in Question~2 one may assume that $G$ is perfect. We do not use this. Jabara \cite{Jab} treats coverings by the conjugates of finite subgroups. We found no earlier answer to 18.55 b) or to Question~2, but we may have missed one.
+
+\subsection*{Formalization}
+Theorem~\ref{law} has been proved in Lean~4 on the basis of the library mathlib, without assuming any theorem that mathlib does not contain. The answer to 18.55~b) and Corollary~\ref{question}, which contains Theorem~\ref{main}, have been proved in Lean with Theorem~\ref{zelmanov} as a hypothesis. The proofs below follow the formal ones, up to the order of some steps and routine details. Section~\ref{sec:lean} describes the formal statements.
+
+\section{Four lemmas}
+
+We write $[x,y]=xyx^{-1}y^{-1}$ and $[x,y_1,\dots,y_m]=[\dots[[x,y_1],y_2],\dots,y_m]$, which is $x$ if $m=0$. The derived series of a group $H$ is $H^{(0)}=H$, $H^{(i+1)}=[H^{(i)},H^{(i)}]$.
+
+\begin{lemma}\label{ring}
+Let $R$ be a commutative ring and $r\ge1$ an integer such that $r!$ is invertible in $R$. Let $T_1,\dots,T_r\in R$, and put $T_S=\prod_{i\in S}T_i$ for $S\subseteq\{1,\dots,r\}$. If $(T_S-1)^r=0$ for all $S$, then $\prod_{i=1}^r(T_i-1)=0$.
+\end{lemma}
+\begin{proof}
+Let
+\[
+U=\sum_{m=0}^r(-1)^{r-m}\binom rm\prod_{i=1}^r\sum_{l=0}^{m-1}T_i^l,
+\]
+where the sum over $l$ is $0$ for $m=0$. The ideal $I$ is generated by the finitely many nilpotent elements $T_i-1$, so it is nilpotent. Modulo $I$ we have $T_i\equiv1$, and the formula for the $r$-th finite difference of $z\mapsto z^r$ gives
+\[
+U\equiv\sum_{m=0}^r(-1)^{r-m}\binom rm m^r=r!.
+\]
+So $U$ is invertible modulo a nilpotent ideal, and hence in $R$. It remains to show that $U\prod_i(T_i-1)=0$. Indeed,
+\begin{align*}
+U\prod_{i=1}^r(T_i-1)&=\sum_{m=0}^r(-1)^{r-m}\binom rm\prod_{i=1}^r(T_i^m-1)\\
+&=\sum_S(-1)^{r-|S|}\sum_{m=0}^r(-1)^{r-m}\binom rmT_S^m=\sum_S(-1)^{r-|S|}(T_S-1)^r=0.\qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}\label{fold}
+Let $p$ be a prime and $H$ a group with $x^p=1$ for all $x\in H$. Let $X$ be a normal subgroup and $B$ an abelian subgroup of $H$. Then $[x,b_1,\dots,b_{p-1}]\in[X,X]$ for all $x\in X$ and $b_1,\dots,b_{p-1}\in B$.
+\end{lemma}
+\begin{proof}
+We pass to $H/[X,X]$ and assume that $X$ is abelian. Then $X$ is a vector space over $\F_p$, which we write additively, and $b\in B$ acts on it by the linear map $\varphi_b(x)=bxb^{-1}$. For $x\in X$, $b\in B$ and $m\geq0$ we have
+\[
+(xb)^m=\Bigl(\sum_{i=0}^{m-1}\varphi_b^i(x)\Bigr)b^m .
+\]
+For $m=p$ this shows that $\sum_{i<p}\varphi_b^i=0$. In $\F_p[z]$ the polynomial $1+z+\dots+z^{p-1}$ is equal to $(z-1)^{p-1}$, so $(\varphi_b-1)^{p-1}=0$ for all $b\in B$. Let $I$ be the kernel of the homomorphism from the group algebra $\F_p[B]$ to the endomorphisms of $X$ that takes $b$ to $\varphi_b$, and let $R=\F_p[B]/I$. This is a commutative ring in which $(p-1)!$ is invertible. Let $T_i\in R$ be the image of $b_i$. A product of some of the $T_i$ is the image of an element $b\in B$, so $(T_S-1)^{p-1}=0$ for all $S$. Lemma~\ref{ring} with $r=p-1$ gives $\prod_i(T_i-1)=0$, and hence $\prod_i(1-\varphi_{b_i})=0$. Since $[x,b]=(1-\varphi_b)(x)$ and the maps $\varphi_{b_i}$ commute, the claim follows.
+\end{proof}
+
+\begin{lemma}\label{join}
+Let $N_1,\dots,N_m$ be abelian normal subgroups of a group $G$, and let $m<2^j$. Then $W=N_1\cdots N_m$ satisfies $W^{(j)}=1$.
+\end{lemma}
+\begin{proof}
+For $S\subseteq\{1,\dots,m\}$ let $N_S=\bigcap_{i\in S}N_i$. Let $L_i$ be the product of all $N_S$ with $|S|\ge2^i$. We show that $W^{(i)}\le L_i$ for all $i$. This holds for $i=0$. For the induction step we have to show that $[L_i,L_i]\le L_{i+1}$, and since $L_{i+1}$ is normal, it suffices to show that $[N_S,N_{S'}]\le L_{i+1}$ for $|S|,|S'|\ge2^i$: then the images of these subgroups in $G/L_{i+1}$ commute. If $S$ and $S'$ have a common element $l$, then $[N_S,N_{S'}]\le[N_l,N_l]=1$. If they are disjoint, then $[N_S,N_{S'}]\le N_S\cap N_{S'}=N_{S\cup S'}\leq L_{i+1}$. Finally, $L_j=1$ because no $S$ has $2^j$ elements.
+\end{proof}
+
+\begin{lemma}\label{nontrivial}
+Let $G$ be the union of the conjugates of an abelian subgroup $A\ne G$. Then for every $m\ge0$ there are $t\in G$ and $a_1,\dots,a_m\in A$ with $[t,a_1,\dots,a_m]\ne1$.
+\end{lemma}
+\begin{proof}
+We first show by induction on $m$ that every $z\in G$ has the form $z=[t,a_1,\dots,a_m]\,a$ with $t\in G$ and $a,a_1,\dots,a_m\in A$. For $m=0$ take $t=z$ and $a=1$. Suppose that $z=[t,a_1,\dots,a_m]\,a$. Write $t=gbg^{-1}$ with $g\in G$ and $b\in A$, so that $t=[g,b]\,b$. If $m=0$, then $z=[g,b]\,ba$. If $m\ge1$, then $[[g,b]\,b,a_1]=[[g,b],a_1]$ because $b$ commutes with $a_1$, and hence $z=[g,b,a_1,\dots,a_m]\,a$.
+
+Now let $x\in G\setminus A$, and write $x=ga_0g^{-1}$ with $a_0\in A$. Let $g=[t,a_1,\dots,a_m]\,a$ as above. If $[t,a_1,\dots,a_m]=1$, then $g\in A$ and $x\in A$, a contradiction.
+\end{proof}
+
+\section{Proof of the theorems}
+
+\begin{proposition}\label{width}
+Let $p$ be a prime and $G$ a group with $x^p=1$ for all $x\in G$. Let $T\subseteq G$ be a set such that every $u\in T$ commutes with all its conjugates, and let $k\ge0$ be an integer such that every commutator $[x,y]$ in $G$ is a product of at most $k$ elements of $T\cup T^{-1}$. If $G$ is the union of the conjugates of an abelian subgroup $A$, then $A=G$.
+\end{proposition}
+\begin{proof}
+Suppose that $A\neq G$. Let $m=k(p-1)+1$, and take $t$ and $a_1,\dots,a_m$ from Lemma~\ref{nontrivial}. Write $t=gag^{-1}$ with $g\in G$ and $a\in A$, so that $t=[g,a]\,a$. By assumption $[g,a]$ is a product of at most $k$ elements of $T\cup T^{-1}$. Every such element $u$ commutes with its conjugates, since this holds for $u$ or $u^{-1}$. So any two conjugates of $u$ commute, and the normal closure of $u$ in $G$ is abelian. Let $N$ be the product of the normal closures of the factors of $[g,a]$. Then $[g,a]\in N$, and $N^{(k)}=1$ by Lemma~\ref{join}, since $k<2^k$.
+
+The images of $t$ and $a$ in $G/N$ are equal, and $a$ commutes with $a_1$. Hence $[t,a_1]\in N$. The subgroups $N^{(i)}$ are normal in $G$, so Lemma~\ref{fold}, applied to $G$, $N^{(i)}$ and $A$, shows by induction on $i$ that $[t,a_1,\dots,a_{1+i(p-1)}]\in N^{(i)}$ for $0\le i\le k$. For $i=k$ we obtain $[t,a_1,\dots,a_m]=1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{law}]
+We use induction on $n$, for all groups $G$ simultaneously. If $n=1$, then $G=1$. Suppose that the theorem holds for $n$, and let $G$ satisfy $v_{n+1}=1$. Let $T$ be the set of values of $v_n$ in $G$.
+
+\emph{Every $u\in T$ commutes with its conjugates.} The variable $x_{n+1}$ does not occur in $v_n$, so the law gives $\zc{\zc gu}u=1$ for all $g\in G$. Hence $u$ commutes with $\zc gu=g^{-1}u^{-1}g\,u$, and therefore with $g^{-1}ug$.
+
+\emph{Commutators have bounded length.} We claim that there is $k$ such that every commutator in $G$ is a product of at most $k$ elements of $T\cup T^{-1}$. Let $P=G^{\mathbb N}$ be the group of all sequences in $G$, and let $V$ be the subgroup of $P$ that is generated by the values of $v_n$ in $P$. It is normal, since conjugates of values are values. The group $P/V$ satisfies $x^p=1$ and $v_n=1$. Since $G$ is covered by the conjugates of $A$ in every coordinate, $P$ is the union of the conjugates of the abelian subgroup $A^{\mathbb N}$, and $P/V$ is the union of the conjugates of the image of $A^{\mathbb N}$. By the induction hypothesis $P/V$ is equal to this image, so it is abelian, and $[P,P]\le V$.
+
+Suppose that there is no such $k$. Then for every $i\in\mathbb N$ there are $x_i,y_i\in G$ such that $[x_i,y_i]$ is not a product of at most $i$ elements of $T\cup T^{-1}$. Consider $x=(x_i)$ and $y=(y_i)$ in $P$. The commutator $[x,y]$ lies in $V$, so it is a product of $r$ values of $v_n$ in $P$ and inverses of such values, for some $r$. In the coordinate $r$ this writes $[x_r,y_r]$ as a product of $r$ elements of $T\cup T^{-1}$, a contradiction.
+
+Now Proposition~\ref{width} gives $A=G$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{question}]
+Let $G$ be as in Theorem~\ref{main}. By Theorem~\ref{zelmanov} it satisfies $v_n=1$ for some $n\ge1$, so $A=G$ by Theorem~\ref{law}. In Corollary~\ref{question} we have $x^p=1$ for all $x\in G$. So $G$ is trivial or has exponent $p$, and in the second case Theorem~\ref{main} applies.
+\end{proof}
+
+\section{The formal statements}\label{sec:lean}
+
+The formal version of the problem follows the one in the Formal Conjectures project \cite{FC}. The covering property is
+\begin{quote}\small\begin{verbatim}
+def IsUnionOfConjugatesOfAbelian (G : Type*) [Group G] : Prop :=
+  ∃ A : Subgroup G, A ≠ ⊤ ∧ IsMulCommutative A ∧
+    (⋃ g : G, (A.map (MulAut.conj g).toMonoidHom : Set G)) = Set.univ
+\end{verbatim}\end{quote}
+The hypothesis \lean{Zelmanov} is Theorem~\ref{zelmanov}, with local finiteness expressed by the condition that finitely generated subgroups are finite:
+\begin{quote}\small\begin{verbatim}
+def Zelmanov : Prop :=
+  ∀ p : ℕ, p.Prime →
+    ∃ n ≥ 1, ∀ (G : Type u) [Group G],
+      (∀ H : Subgroup G, H.FG → Finite H) →
+      Monoid.exponent G = p →
+      SatisfiesZelmanovLaw G n
+\end{verbatim}\end{quote}
+The answer to 18.55 b) is the theorem
+\begin{quote}\small\begin{verbatim}
+theorem not_kourovka_18_55_ii (hZ : Zelmanov.{0}) :
+    ¬ ∃ (p : ℕ) (G : Type) (_ : Group G), p.Prime ∧ IsPGroup p G ∧
+        (∀ H : Subgroup G, H.FG → Finite H) ∧
+        Monoid.exponent G = p ∧ IsUnionOfConjugatesOfAbelian G
+\end{verbatim}\end{quote}
+{\sloppy The number $n$ is chosen before the group $G$, as in Theorem~\ref{zelmanov}, but in Lean $G$ ranges over one universe \lean{u}. This makes no mathematical difference, since a group that violates the law contains a finite subgroup that violates it. As in \cite{FC}, it concerns groups in the lowest universe \lean{Type}. The theorems \lean{eq\_top\_of\_satisfiesZelmanovLaw} (Theorem~\ref{law}) and \lean{cutolo\_smith\_wiegold\_question\_2} (Corollary~\ref{question}) are stated for groups in an arbitrary universe. There is no separate formal version of Theorem~\ref{main}. It is the special case of \lean{cutolo\_smith\_wiegold\_question\_2} in which $G$ has exponent $p$, since such a group is a $p$-group and its abelian subgroups are elementary abelian. All three use only Lean's standard axioms. The theorems \lean{not\_kourovka\_18\_55\_ii} and \lean{cutolo\_smith\_wiegold\_question\_2} have the hypothesis \lean{Zelmanov}, and Theorem~\ref{law} does not. The formal proof has also been checked with Comparator, which compares it with a separate file that contains only the definitions and the three statements.\par}
+
+\begin{thebibliography}{9}
+\bibitem{CSW} G. Cutolo, H. Smith and J. Wiegold, \emph{Groups covered by conjugates of proper subgroups}, J. Algebra \textbf{293} (2005), 261--268.
+\bibitem{FC} The Formal Conjectures Authors, \emph{Formal Conjectures}, \url{https://github.com/google-deepmind/formal-conjectures}, pull request 12003, December 2026.
+\bibitem{Jab} E. Jabara, \emph{A note on groups covered by conjugates of a proper subgroup}, J. Algebra \textbf{370} (2012), 171--175.
+\bibitem{Kou} V. D. Mazurov and E. I. Khukhro (eds.), \emph{Unsolved problems in group theory. The Kourovka notebook}, \url{https://arxiv.org/abs/1401.0300v52}, 2026.
+\bibitem{VLZ} M. Vaughan-Lee and E. I. Zel'manov, \emph{Bounds in the restricted Burnside problem}, J. Austral. Math. Soc. Ser.~A \textbf{67} (1999), 261--271.
+\bibitem{Zel} E. I. Zel'manov, \emph{On additional laws in the Burnside problem on periodic groups}, Internat. J. Algebra Comput. \textbf{3} (1993), 583--600.
+\end{thebibliography}
+\end{document}
