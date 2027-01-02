@@ -1,6 +1,6 @@
 # Locally finite groups of prime exponent covered by the conjugates of an abelian subgroup
 
-[Paper](paper.pdf) · [Lean statement](ConjugatesOfAbelianChallenge.lean) · [Lean proof](ConjugatesOfAbelian.lean)
+[Hexagon publication](https://hexagonmath.org/2701.00958) · [Paper](paper.pdf) · [Lean statement](ConjugatesOfAbelianChallenge.lean) · [Lean proof](ConjugatesOfAbelian.lean)
 
 > This is an experiment with AI, mostly for learning. AI wrote the statements and proofs.
 
